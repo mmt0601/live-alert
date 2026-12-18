@@ -1,0 +1,31 @@
+name: 保活
+
+# GitHub 会在仓库连续 60 天没有提交活动后，自动暂停定时任务。
+# 这个 workflow 每月 1 号提交一个时间戳，让定时任务保持启用。
+
+on:
+  schedule:
+    - cron: "0 0 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 更新时间戳
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .keepalive
+          git config user.name "live-alert-bot"
+          git config user.email "live-alert-bot@users.noreply.github.com"
+          git add .keepalive
+          if git diff --cached --quiet; then
+            echo "内容没变化，跳过提交"
+          else
+            git commit -m "chore: 定时保活 $(date -u +%Y-%m-%d)"
+            git push
+          fi
