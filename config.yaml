@@ -1,0 +1,44 @@
+# ============================================================
+#  开播提醒配置
+#  改完保存，GitHub Actions 下一轮（最多 5 分钟）就会生效
+# ============================================================
+
+# ---------- 推送渠道（至少填一个） ----------
+# 建议把 key 放在 GitHub Secrets 里（见 README），这里留空即可。
+# 只有在本地跑、或者仓库是私有的情况下，才直接写在这里。
+notify:
+  # Server酱  https://sct.ftqq.com  （微信推送，免费版每天 5 条）
+  serverchan:
+    sendkey: ""
+
+  # PushPlus  https://www.pushplus.plus  （微信推送，免费额度更宽松）
+  pushplus:
+    token: ""
+    topic: ""        # 一对多推送的群组编码，单人推送留空
+
+# ---------- 主播列表 ----------
+# 每一行是一个直播间，可以无限加。
+# platform 只能是 bilibili 或 huya（也认"B站""虎牙"）
+# name 是备注名，不填会自动抓平台上的主播昵称
+rooms:
+  # ---- B站：id 填直播间号，浏览器地址栏 live.bilibili.com/ 后面那串数字 ----
+  - platform: bilibili
+    id: 6
+    name: B站赛事中心
+
+  # ---- B站：也可以填 UP 主 UID（个人空间地址里的数字），会自动找直播间 ----
+  - platform: bilibili
+    uid: 2
+    name: 碧诗
+
+  # ---- 虎牙：id 填房间号，浏览器地址栏 huya.com/ 后面那串数字 ----
+  - platform: huya
+    id: 660000
+    name: 虎牙赛事
+
+# ---------- 全局设置 ----------
+settings:
+  timeout: 12             # 单次请求超时（秒）
+  retry: 2                # 请求失败重试次数
+  notify_offline: false   # 下播要不要也提醒（默认不要，省推送额度）
+  quiet_hours: ""         # 静默时段，例如 "02:00-08:00"；留空=全天提醒
