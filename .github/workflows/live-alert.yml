@@ -51,4 +51,18 @@ jobs:
           SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           PUSHPLUS_TOPIC: ${{ secrets.PUSHPLUS_TOPIC }}
-        run: python3 alert.py ${{ github.event.inputs.task || 'check' }}
+        run: |
+          set -o pipefail
+          python3 alert.py ${{ github.event.inputs.task || 'check' }} 2>&1 | tee /tmp/live_alert.log
+
+      # 把本轮结果写进运行摘要页，方便随时查看谁在播
+      - name: 写入运行摘要
+        if: always()
+        run: |
+          {
+            echo "## 本轮检测结果"
+            echo ""
+            echo '```'
+            cat /tmp/live_alert.log 2>/dev/null || echo "（没有日志）"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
