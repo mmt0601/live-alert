@@ -1,0 +1,54 @@
+name: 开播提醒
+
+on:
+  schedule:
+    # UTC 时间，每 5 分钟一次（GitHub 最短粒度，高峰期可能延迟几分钟）
+    - cron: "*/5 * * * *"
+  # 网页上手动触发，可以选这次是"检测"还是"发测试消息"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "这次要做什么"
+        required: false
+        default: check
+        type: choice
+        options:
+          - check
+          - test
+
+permissions:
+  contents: read
+
+# 上一轮没跑完就别开新的，避免状态互相覆盖
+concurrency:
+  group: live-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      # 把上一轮的 state.json 取回来：靠它判断"是不是刚开播"
+      - name: 恢复上次状态
+        uses: actions/cache@v4
+        with:
+          path: state.json
+          key: live-alert-state-${{ github.run_id }}
+          restore-keys: |
+            live-alert-state-
+
+      - name: 安装依赖
+        run: python3 -m pip install --quiet --disable-pip-version-check -r requirements.txt
+
+      - name: 执行
+        env:
+          TZ: Asia/Shanghai
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_TOPIC: ${{ secrets.PUSHPLUS_TOPIC }}
+        run: python3 alert.py ${{ github.event.inputs.task || 'check' }}
