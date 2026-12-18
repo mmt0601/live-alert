@@ -21,20 +21,45 @@ notify:
 # platform 只能是 bilibili 或 huya（也认"B站""虎牙"）
 # name 是备注名，不填会自动抓平台上的主播昵称
 rooms:
-  # ---- B站：id 填直播间号，浏览器地址栏 live.bilibili.com/ 后面那串数字 ----
+  # ---------- B站 ----------
+  # 解说Mage · 英雄联盟官方解说，直播间 live.bilibili.com/22508985
   - platform: bilibili
-    id: 6
-    name: B站赛事中心
+    uid: 472497932
+    name: 解说Mage
 
-  # ---- B站：也可以填 UP 主 UID（个人空间地址里的数字），会自动找直播间 ----
-  - platform: bilibili
-    uid: 2
-    name: 碧诗
-
-  # ---- 虎牙：id 填房间号，浏览器地址栏 huya.com/ 后面那串数字 ----
+  # ---------- 虎牙 ----------
   - platform: huya
-    id: 660000
-    name: 虎牙赛事
+    id: 579236
+    name: sask
+
+  - platform: huya
+    id: 518518
+    name: letme
+
+  - platform: huya
+    id: 333003
+    name: 姿态
+
+  - platform: huya
+    id: 156397
+    name: 凡凡
+
+  # ---------------- 下面是写法示例，想加谁照着改数字 ----------------
+  #
+  # B站 · 用直播间号（浏览器地址栏 live.bilibili.com/ 后面那串数字）
+  # - platform: bilibili
+  #   id: 22508985
+  #   name: 主播备注名
+  #
+  # B站 · 用 UP 主 UID（个人空间 space.bilibili.com/ 后面那串数字）
+  # - platform: bilibili
+  #   uid: 472497932
+  #   name: 主播备注名
+  #
+  # 虎牙 · 用房间号（浏览器地址栏 huya.com/ 后面那串数字）
+  # - platform: huya
+  #   id: 660000
+  #   name: 主播备注名
 
 # ---------- 全局设置 ----------
 settings:
